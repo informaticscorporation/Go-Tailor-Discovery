@@ -1,8 +1,10 @@
 import { Link, useLocation } from "wouter";
 import { Compass, Map, Compass as CompassIcon } from "lucide-react";
 import { NeuButton } from "@/components/ui/neu-components";
+import { useTranslation } from "react-i18next";
 
 export function Navbar() {
+  const { t } = useTranslation();
   const [location] = useLocation();
 
   return (
@@ -13,7 +15,7 @@ export function Navbar() {
             <CompassIcon className="w-8 h-8 animate-[spin_10s_linear_infinite]" />
           </div>
           <span className="font-display font-bold text-2xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
-            Go Tailor
+            {t("app_name")}
           </span>
         </Link>
 
@@ -23,7 +25,7 @@ export function Navbar() {
               className="px-4 py-2 text-sm sm:text-base sm:px-6 sm:py-3"
               isPressed={location === "/"}
             >
-              Generate
+              {t("create_own")}
             </NeuButton>
           </Link>
           <Link href="/discovery">
@@ -32,7 +34,7 @@ export function Navbar() {
               isPressed={location === "/discovery"}
             >
               <Map className="w-4 h-4 mr-2" />
-              Discovery
+              {t("discovery")}
             </NeuButton>
           </Link>
         </div>

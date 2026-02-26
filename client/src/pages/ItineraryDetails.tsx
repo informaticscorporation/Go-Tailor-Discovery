@@ -3,9 +3,11 @@ import { useItinerary } from "@/hooks/use-itineraries";
 import { NeuCard, NeuButton } from "@/components/ui/neu-components";
 import { MapPin, Calendar, Wallet, ChevronLeft, Sun, Coffee, Moon, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 // Helper to gracefully render whatever JSON format the AI spat out
-const renderContent = (content: any) => {
+const RenderContent = ({ content }: { content: any }) => {
+  const { t } = useTranslation();
   if (!content) return null;
 
   // If it's structured as an array of days directly
@@ -25,8 +27,8 @@ const renderContent = (content: any) => {
                   {day.day || idx + 1}
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Day {day.day || idx + 1}</p>
-                  <h3 className="text-2xl font-bold text-slate-800">{day.theme || day.title || "Daily Activities"}</h3>
+                  <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">{t("day")} {day.day || idx + 1}</p>
+                  <h3 className="text-2xl font-bold text-slate-800">{day.theme || day.title || t("daily_activities")}</h3>
                 </div>
               </div>
 
@@ -77,6 +79,7 @@ const renderContent = (content: any) => {
 };
 
 export default function ItineraryDetails() {
+  const { t } = useTranslation();
   const [, params] = useRoute("/itinerary/:id");
   const id = params?.id ? parseInt(params.id) : 0;
   
@@ -96,10 +99,10 @@ export default function ItineraryDetails() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-12 text-center">
         <NeuCard>
-          <h2 className="text-2xl font-bold text-destructive mb-4">Itinerary not found</h2>
-          <p className="text-slate-500 mb-8">The itinerary you are looking for doesn't exist or an error occurred.</p>
+          <h2 className="text-2xl font-bold text-destructive mb-4">{t("not_found")}</h2>
+          <p className="text-slate-500 mb-8">{t("not_found_desc")}</p>
           <Link href="/discovery">
-            <NeuButton>Back to Discovery</NeuButton>
+            <NeuButton>{t("back_to_discovery")}</NeuButton>
           </Link>
         </NeuCard>
       </div>
@@ -129,10 +132,10 @@ export default function ItineraryDetails() {
                 <MapPin className="w-4 h-4" /> {itinerary.destination}
               </span>
               <span className="neu-sm px-4 py-2 rounded-xl text-sm font-bold text-slate-600 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-slate-400" /> {itinerary.days} Days
+                <Calendar className="w-4 h-4 text-slate-400" /> {t("days_count", { count: itinerary.days })}
               </span>
               <span className="neu-sm px-4 py-2 rounded-xl text-sm font-bold text-slate-600 flex items-center gap-2">
-                <Wallet className="w-4 h-4 text-slate-400" /> {itinerary.budget} Budget
+                <Wallet className="w-4 h-4 text-slate-400" /> {itinerary.budget}
               </span>
             </div>
 
@@ -142,14 +145,14 @@ export default function ItineraryDetails() {
             
             {itinerary.preferences && (
               <p className="text-slate-500 font-medium italic mt-4 border-l-4 border-primary/30 pl-4 py-1">
-                "Tailored for: {itinerary.preferences}"
+                {t("tailored_for", { preferences: itinerary.preferences })}
               </p>
             )}
           </div>
         </NeuCard>
 
         {/* Dynamic Content Renderer */}
-        {renderContent(itinerary.content)}
+        <RenderContent content={itinerary.content} />
         
       </motion.div>
     </div>

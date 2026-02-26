@@ -8,6 +8,7 @@ import Home from "@/pages/Home";
 import Discovery from "@/pages/Discovery";
 import ItineraryDetails from "@/pages/ItineraryDetails";
 import NotFound from "@/pages/not-found";
+import { PermissionDialog } from "@/components/ui/permission-dialog";
 
 function Router() {
   return (
@@ -33,6 +34,7 @@ function App() {
           <main className="flex-grow z-10">
             <Router />
           </main>
+          <PermissionDialog />
         </div>
         <Toaster />
       </TooltipProvider>

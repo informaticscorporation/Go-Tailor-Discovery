@@ -5,10 +5,12 @@ import { Plane, Calendar, Wallet, Sparkles, MapPin, Loader2 } from "lucide-react
 import { NeuButton, NeuInput, NeuTextArea, NeuCard } from "@/components/ui/neu-components";
 import { useGenerateItinerary } from "@/hooks/use-itineraries";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 const BUDGET_OPTIONS = ["Low", "Medium", "High", "Luxury"];
 
 export default function Home() {
+  const { t } = useTranslation();
   const [destination, setDestination] = useState("");
   const [days, setDays] = useState<number | "">("");
   const [budget, setBudget] = useState("Medium");
@@ -22,8 +24,8 @@ export default function Home() {
     e.preventDefault();
     if (!destination || !days || !budget) {
       toast({
-        title: "Missing fields",
-        description: "Please fill in destination, days, and budget.",
+        title: t("missing_fields"),
+        description: t("fill_fields"),
         variant: "destructive"
       });
       return;
@@ -37,14 +39,14 @@ export default function Home() {
     }, {
       onSuccess: (data) => {
         toast({
-          title: "Success!",
-          description: "Your dream itinerary is ready.",
+          title: t("success"),
+          description: t("itinerary_ready"),
         });
         setLocation(`/itinerary/${data.id}`);
       },
       onError: (error) => {
         toast({
-          title: "Oops!",
+          title: t("oops"),
           description: error.message,
           variant: "destructive"
         });
@@ -64,18 +66,18 @@ export default function Home() {
       >
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full neu-sm text-sm font-semibold text-primary">
           <Sparkles className="w-4 h-4" />
-          <span>AI-Powered Travel</span>
+          <span>{t("tagline")}</span>
         </div>
         
         <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] text-slate-800">
-          Craft your <br/>
+          {t("hero_title").split("perfect")[0]} <br/>
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-             perfect journey
+             perfect {t("hero_title").split("perfect")[1]}
           </span>
         </h1>
         
         <p className="text-lg md:text-xl text-slate-500 max-w-lg leading-relaxed">
-          Tell us where you want to go, for how long, and your vibe. Go Tailor instantly designs a bespoke day-by-day itinerary just for you.
+          {t("hero_subtitle")}
         </p>
         
         <div className="flex gap-6 items-center pt-4">
@@ -87,7 +89,7 @@ export default function Home() {
             ))}
           </div>
           <p className="text-sm font-semibold text-slate-600">
-            Join 10,000+ <br/>happy travelers
+            {t("happy_travelers")}
           </p>
         </div>
       </motion.div>
@@ -108,17 +110,17 @@ export default function Home() {
               <div className="w-24 h-24 neu-flat rounded-full flex items-center justify-center mb-6">
                 <Plane className="w-10 h-10 text-primary animate-pulse" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-2">Tailoring your trip...</h3>
-              <p className="text-slate-500">Searching the best spots in {destination}</p>
+              <h3 className="text-2xl font-bold text-slate-800 mb-2">{t("tailoring_trip")}</h3>
+              <p className="text-slate-500">{t("searching_spots", { destination })}</p>
             </motion.div>
           )}
 
           <form onSubmit={handleGenerate} className="space-y-6">
             <div className="space-y-2">
-              <label className="text-sm font-bold text-slate-600 pl-2">Destination</label>
+              <label className="text-sm font-bold text-slate-600 pl-2">{t("destination")}</label>
               <NeuInput 
                 icon={<MapPin className="w-5 h-5" />}
-                placeholder="Country, Region, or City..." 
+                placeholder={t("destination_placeholder")} 
                 value={destination}
                 onChange={(e) => setDestination(e.target.value)}
                 required
@@ -128,13 +130,13 @@ export default function Home() {
 
             <div className="grid grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-600 pl-2">Duration (Days)</label>
+                <label className="text-sm font-bold text-slate-600 pl-2">{t("duration")}</label>
                 <NeuInput 
                   type="number"
                   min="1"
                   max="30"
                   icon={<Calendar className="w-5 h-5" />}
-                  placeholder="e.g. 5" 
+                  placeholder={t("duration_placeholder")} 
                   value={days}
                   onChange={(e) => setDays(Number(e.target.value) || "")}
                   required
@@ -143,7 +145,7 @@ export default function Home() {
               </div>
               
               <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-600 pl-2">Budget</label>
+                <label className="text-sm font-bold text-slate-600 pl-2">{t("budget")}</label>
                 <div className="relative">
                   <Wallet className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5 z-10" />
                   <select
@@ -161,9 +163,9 @@ export default function Home() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-bold text-slate-600 pl-2">Preferences (Optional)</label>
+              <label className="text-sm font-bold text-slate-600 pl-2">{t("preferences")}</label>
               <NeuTextArea 
-                placeholder="Family friendly, vegan food, love museums, fast paced..." 
+                placeholder={t("preferences_placeholder")} 
                 value={preferences}
                 onChange={(e) => setPreferences(e.target.value)}
                 disabled={generateMutation.isPending}
@@ -179,10 +181,10 @@ export default function Home() {
               {generateMutation.isPending ? (
                 <>
                   <Loader2 className="w-6 h-6 animate-spin mr-2" />
-                  Generating...
+                  {t("generating")}
                 </>
               ) : (
-                "Generate My Itinerary"
+                t("generate_btn")
               )}
             </NeuButton>
           </form>
